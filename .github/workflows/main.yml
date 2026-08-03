@@ -1,25 +1,51 @@
 name: Download Helm Chart
-on: [push]
+
+on:
+  workflow_dispatch: # 允许手动触发
+  push:
+    branches: [ main ]
+
 jobs:
-  fetch-chart:
+  download-chart:
     runs-on: ubuntu-latest
     steps:
-      # 1. 安装 Helm 客户端
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
       - name: Install Helm
         uses: azure/setup-helm@v3
         with:
-          version: 'v3.14.0' # 指定版本或 'latest'
+          version: 'v3.12.0' # 指定 Helm 版本
 
-      # 2. (可选) 登录私有 OCI 仓库
-      - name: Login to OCI Registry
-        run: helm registry login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
-
-      # 3. 下载 Chart 包 (.tgz)
-      - name: Pull Chart Package
+      - name: Add Helm Repo (如果需要)
         run: |
-          helm pull oci://ghcr.io/your-org/your-chart --version 1.0.0 --destination ./charts
-          # 或从传统 repo: helm pull your-repo/your-chart --version 1.0.0
-      
-      # 4. 验证文件
-      - name: Verify Download
-        run: ls -lh ./charts/*.tgz
+          helm repo add bitnami https://charts.bitnami.com/bitnami
+          helm repo update
+
+      - name: Download Helm Chart
+        run: |
+          # 语法: helm pull [chart URL | repo/chartname] [--version version] [--untar] [--destination dir]
+          # 默认下载即为 .tgz 格式 (tar + gzip)
+          # 示例：下载 bitnami 的 nginx chart，版本 15.0.0
+          helm pull bitnami/nginx --version 15.0.0 --destination ./charts
+          
+          # 列出下载结果确认
+          ls -lh ./charts/*.tgz
+
+      - name: Verify GZ Format
+        run: |
+          # 验证文件是否为 gzip 格式
+          FILE=$(ls ./charts/*.tgz | head -n 1)
+          if file "$FILE" | grep -q "gzip"; then
+            echo "✅ 文件已是 gzip 格式: $FILE"
+          else
+            echo "❌ 文件格式异常"
+            exit 1
+          fi
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: helm-chart-archive
+          path: ./charts/*.tgz
+          retention-days: 5
