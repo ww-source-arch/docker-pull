@@ -22,6 +22,7 @@ jobs:
           git clone https://github.com/flashcatcloud/n9e-helm.git
           cd n9e-helm
           helm package .
+          mkdir ../charts/
           cp *.tgz ../charts/
           ls -lh ../charts/*.tgz
           
