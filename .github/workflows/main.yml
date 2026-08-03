@@ -1,0 +1,25 @@
+name: Download Helm Chart
+on: [push]
+jobs:
+  fetch-chart:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 安装 Helm 客户端
+      - name: Install Helm
+        uses: azure/setup-helm@v3
+        with:
+          version: 'v3.14.0' # 指定版本或 'latest'
+
+      # 2. (可选) 登录私有 OCI 仓库
+      - name: Login to OCI Registry
+        run: helm registry login ghcr.io -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
+
+      # 3. 下载 Chart 包 (.tgz)
+      - name: Pull Chart Package
+        run: |
+          helm pull oci://ghcr.io/your-org/your-chart --version 1.0.0 --destination ./charts
+          # 或从传统 repo: helm pull your-repo/your-chart --version 1.0.0
+      
+      # 4. 验证文件
+      - name: Verify Download
+        run: ls -lh ./charts/*.tgz
