@@ -21,21 +21,10 @@ jobs:
         run: |
           git clone https://github.com/flashcatcloud/n9e-helm.git
           cd n9e-helm
-          ls -la
-          find . -name "Chart.yaml"
-
-      - name: Download Helm Chart
-        run: |
-          # 语法: helm pull [chart URL | repo/chartname] [--version version] [--untar] [--destination dir]
-          # 默认下载即为 .tgz 格式 (tar + gzip)
-          # 示例：下载 bitnami 的 nginx chart，版本 15.0.0
-          #helm pull flashcat/n9e --version latest --destination ./charts
           helm package .
-          
-          # 列出下载结果确认
           cp *.tgz ../charts/
           ls -lh ../charts/*.tgz
-
+          
       - name: Verify GZ Format
         run: |
           # 验证文件是否为 gzip 格式
