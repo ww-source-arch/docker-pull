@@ -19,18 +19,21 @@ jobs:
 
       - name: Add Helm Repo (如果需要)
         run: |
-          helm repo add flashcat https://flashcatcloud.github.io/n9e-helm-charts/
-          helm repo update
+          git clone https://github.com/flashcatcloud/n9e-helm.git
+          cd n9e-helm
+          ls -la
 
       - name: Download Helm Chart
         run: |
           # 语法: helm pull [chart URL | repo/chartname] [--version version] [--untar] [--destination dir]
           # 默认下载即为 .tgz 格式 (tar + gzip)
           # 示例：下载 bitnami 的 nginx chart，版本 15.0.0
-          helm pull flashcat/n9e --version latest --destination ./charts
+          #helm pull flashcat/n9e --version latest --destination ./charts
+          helm package .
           
           # 列出下载结果确认
-          ls -lh ./charts/*.tgz
+          cp *.tgz ../charts/
+          ls -lh ../charts/*.tgz
 
       - name: Verify GZ Format
         run: |
