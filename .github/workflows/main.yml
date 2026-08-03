@@ -22,6 +22,7 @@ jobs:
           git clone https://github.com/flashcatcloud/n9e-helm.git
           cd n9e-helm
           ls -la
+          find . -name "Chart.yaml"
 
       - name: Download Helm Chart
         run: |
