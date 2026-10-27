@@ -34,7 +34,8 @@ jobs:
           "quay.io/prometheus/prometheus:latest"
           "quay.io/prometheus/alertmanager:latest"
           "quay.io/prometheus/node-exporter:latest"
-          "quay.io/repository/samba.org/samba-server:ceph20-centos-amd64"
+          "quay.io/samba.org/samba-server:ceph20-centos-amd64"
+          "quay.io/samba.org/samba-metrics:ceph20-centos-amd64"
         )
 
         mkdir -p ceph-images
