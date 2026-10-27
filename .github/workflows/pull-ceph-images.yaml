@@ -6,7 +6,7 @@ on:
       ceph_version:
         description: 'Ceph 版本 (例如: quincy, reef, squid)'
         required: true
-        default: 'v20.2.1-20260402'
+        default: 'v20.2.4'
       artifact_name:
         description: '制品包名称'
         required: true
@@ -14,7 +14,7 @@ on:
 
 jobs:
   pull-ceph:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
     - name: Clean up Docker
       run: |
@@ -34,6 +34,8 @@ jobs:
           "quay.io/prometheus/prometheus:latest"
           "quay.io/prometheus/alertmanager:latest"
           "quay.io/prometheus/node-exporter:latest"
+          "quay.io/repository/samba.org/samba-metrics:ceph20-centos-amd64"
+          "quay.io/repository/samba.org/samba-server:ceph20-centos-amd64"
         )
 
         mkdir -p ceph-images
