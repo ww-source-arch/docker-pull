@@ -19,9 +19,8 @@ jobs:
 
       - name: Add Helm Repo (如果需要)
         run: |
-          git clone https://github.com/flashcatcloud/n9e-helm.git
-          cd n9e-helm
-          helm package .
+          helm pull oci://cr.agentgateway.dev/charts/agentgateway-crds --version v1.8.1
+          helm pull oci://cr.agentgateway.dev/charts/agentgateway --version v1.8.1
           mkdir ../charts/
           cp *.tgz ../charts/
           ls -lh ../charts/*.tgz
