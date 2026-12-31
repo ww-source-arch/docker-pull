@@ -19,15 +19,14 @@ jobs:
 
       - name: Add Helm Repo (如果需要)
         run: |
+          mkdir bundle && cd bundle
           helm pull oci://cr.agentgateway.dev/charts/agentgateway-crds --version v1.8.1
           helm pull oci://cr.agentgateway.dev/charts/agentgateway --version v1.8.1
-          mkdir ../charts/
-          cp *.tgz ../charts/
-          ls -lh ../charts/*.tgz
+          ls -lh 
           
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: helm-chart-archive
-          path: ../charts/*.tgz
+          name: agentgateway-offline-bundle
+          path: bundle/
           retention-days: 5
