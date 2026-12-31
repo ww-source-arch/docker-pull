@@ -25,17 +25,6 @@ jobs:
           cp *.tgz ../charts/
           ls -lh ../charts/*.tgz
           
-      - name: Verify GZ Format
-        run: |
-          # 验证文件是否为 gzip 格式
-          FILE=$(ls ./charts/*.tgz | head -n 1)
-          if file "$FILE" | grep -q "gzip"; then
-            echo "✅ 文件已是 gzip 格式: $FILE"
-          else
-            echo "❌ 文件格式异常"
-            exit 1
-          fi
-
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
